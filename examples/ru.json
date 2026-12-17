@@ -1,0 +1,18 @@
+{
+  "welcome": "Добро пожаловать, {{name}}!",
+  "cart": {
+    "items_one": "{{count}} товар",
+    "items_few": "{{count}} товара",
+    "items_many": "{{count}} товаров",
+    "items_other": "{{count}} товара",
+    "total": "Итого: {amount} сом",
+    "pay": "Оплатить"
+  },
+  "account": {
+    "settings": "Настройки",
+    "signOut": "Выйти",
+    "language": "Язык"
+  },
+  "help": "Помощь",
+  "search": "Поиск"
+}

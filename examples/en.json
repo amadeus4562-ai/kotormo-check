@@ -1,0 +1,16 @@
+{
+  "welcome": "Welcome, {{name}}!",
+  "cart": {
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "total": "Total: {amount} KGS",
+    "pay": "Pay"
+  },
+  "account": {
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "help": "Help",
+  "search": "Search"
+}

@@ -1,0 +1,36 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - run: node cli.js examples/en.json examples/ky.json --strict
+      - run: node cli.js examples/en.json examples/ru.json --locale ru --strict
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Render the standalone example in Chrome
+        run: |
+          node build.js
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/Kotormo-Check.html" > "$RUNNER_TEMP/rendered.html"
+          grep -Fq 'id="percent">80%</strong>' "$RUNNER_TEMP/rendered.html"
+          grep -Fq 'id="errors">3</b>' "$RUNNER_TEMP/rendered.html"
+          grep -Fq 'id="warnings">1</b>' "$RUNNER_TEMP/rendered.html"

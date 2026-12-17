@@ -1,0 +1,16 @@
+{
+  "welcome": "Кош келиңиз, {{name}}!",
+  "cart": {
+    "items_one": "{{count}} товар",
+    "items_other": "{{count}} товар",
+    "total": "Жалпы сумма: {amount} сом",
+    "pay": "Төлөө"
+  },
+  "account": {
+    "settings": "Жөндөөлөр",
+    "signOut": "Чыгуу",
+    "language": "Тил"
+  },
+  "help": "Жардам",
+  "search": "Издөө"
+}

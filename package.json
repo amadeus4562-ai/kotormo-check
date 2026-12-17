@@ -1,0 +1,10 @@
+{
+  "name": "kotormo-check",
+  "version": "0.1.0",
+  "description": "Offline checks for JSON translations and i18next cardinal plurals",
+  "license": "MIT",
+  "main": "check.js",
+  "bin": {"kotormo": "./cli.js"},
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=20"}
+}

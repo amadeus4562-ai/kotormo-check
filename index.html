@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Котормо Check · Проверка переводов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#202439;font:15px/1.5 system-ui,sans-serif;--accent:#5243cb;--line:#dfe1eb}
+header{background:white;border-bottom:1px solid var(--line)}
+main,header div{max-width:1200px;margin:auto;padding:0 32px}
+header div,.row,.brand,.actions,label,.overview{display:flex;align-items:center;gap:12px}
+header div{height:74px;justify-content:space-between}.brand{font-size:22px;font-weight:750;letter-spacing:-1px;gap:6px}.brand svg{margin-right:6px}.brand b{color:var(--accent)}
+.local{font-size:13px;color:#47625c}.local:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#169b76}
+.top{margin:35px 0 24px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,37px);letter-spacing:-1.5px;line-height:1.3}p{margin-top:6px;color:#666c81}h2{font-size:16px;letter-spacing:-.25px}
+button,select,input{font:inherit}button,select,.upload,#locale{background:white;border:1px solid #d8dbe7;color:#34394a;border-radius:9px;font-size:14px;font-weight:550;cursor:pointer;padding:9px 14px}
+button:hover,.upload:hover,select:hover{background:#f0edff;color:var(--accent)}
+:focus-visible{outline:3px solid #9c8df5;outline-offset:1px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover{background:#4033b4}button:disabled{opacity:.45;cursor:default}
+.panel{border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 6px #1a1d3a03}
+.overview{background:#20233d;color:white;padding:22px 28px;border-radius:16px;gap:22px;position:relative}
+.ring{border-radius:100%;width:78px;height:78px;display:grid;place-items:center;flex-shrink:0;background:conic-gradient(#72dfbe var(--p),#41465e 0)}
+.ring strong{border-radius:100%;display:grid;place-items:center;width:64px;height:64px;background:#20233d;font-size:19px}
+.overview h2{font-size:21px}.overview p{font-size:14px;color:#c3c6d8;margin-top:2px}
+.figures{display:flex;margin-left:auto}.figures div{border-left:1px solid #444860;padding:0 30px;line-height:1.3;font-size:13px;color:#c3c6d8}.figures b{display:block;color:#ffaaa4;font-size:29px}.figures div+div b{color:#ffd08d}
+.editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 12px}
+.row{padding:15px 19px;justify-content:space-between;flex-wrap:wrap}.row h2{display:flex;align-items:center;gap:9px}
+.tag{font-size:11px;background:#edebff;color:var(--accent);font-weight:700;padding:3px 7px;border-radius:5px;letter-spacing:.4px}
+textarea{display:block;width:100%;resize:vertical;border:0;border-top:1px solid var(--line);background:#fcfcff;color:#303551;font:14px/1.7 ui-monospace,Consolas,monospace;tab-size:2;padding:15px 19px;height:268px;white-space:pre}
+textarea:focus{outline-offset:-2px}#locale{width:64px;padding:5px 8px;color:#4d3dbc;background:#f3f1ff;border-color:#e7e2ff;cursor:text}.upload{padding:5px 11px;font-size:13px}
+.options{padding:0 2px 16px;color:#555a71;font-size:13px}.options input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+#issues button{display:grid;grid-template-columns:110px minmax(150px,.8fr) 2fr;gap:12px;align-items:center;text-align:left;border:0;border-radius:0;border-top:1px solid #ececf3;width:100%;padding:14px 20px;font-weight:450}
+code{font-size:14px;color:#484178;overflow-wrap:anywhere}#issues span{overflow-wrap:anywhere}.flag{padding:4px 9px;border-radius:6px;font-weight:600;font-size:12px;justify-self:start;background:#ffeeeb;color:#b6392c}.warning{color:#955809;background:#fff3dc}
+#issues p{padding:14px 20px 24px}.actions{gap:8px;flex-wrap:wrap}#issues p{overflow-wrap:anywhere}.info{min-width:0}.info p{overflow-wrap:anywhere}footer{color:#686d81;font-size:13px;margin:22px 0 40px}
+@media(max-width:760px){main,header div{padding:0 14px}.local{max-width:106px;text-align:right}.top{margin:20px 0}.editors{grid-template-columns:1fr}.overview{flex-wrap:wrap;padding:17px;gap:12px}.overview h2{font-size:17px}.overview p{font-size:12px}.figures{margin:0;width:100%}.figures div{padding:0 12px;flex:1}.figures b{font-size:22px}.local{font-size:11px}.brand{font-size:18px}.row{padding:12px}#issues button{grid-template-columns:1fr 1.7fr;padding:12px}#issues button span:last-child{grid-column:1/-1}textarea{height:190px;font-size:13px}.ring{width:66px;height:66px}.ring strong{width:54px;height:54px;font-size:16px}.options{padding-top:0}.info{flex:1}}
+</style>
+<header><div>
+<span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5243cb"/><path d="M10 10v20M26 10 15 21l10 9M22 20l4 4 7-8" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Котормо <b>Check</b></span>
+<span class="local">Локальная проверка</span>
+</div></header>
+<main>
+<div class="top"><div><h1>Проверка переводов</h1><p>Сравните два JSON-файла перед выпуском приложения.</p></div>
+<div class="actions"><button id="demo">Пример с ошибками</button><button id="save" class="primary">Скачать отчёт ↓</button></div></div>
+<section class="overview" aria-live="polite">
+<div class="ring" id="ring"><strong id="percent"></strong></div>
+<div class="info"><h2 id="result"></h2><p id="detail"></p></div>
+<div class="figures"><div><b id="errors"></b>Ошибки</div><div><b id="warnings"></b>Предупреждения</div></div>
+</section>
+<div class="editors">
+<section class="panel"><div class="row"><h2>Оригинал <span class="tag">JSON</span></h2><button class="upload" id="openSrc">Открыть файл</button><input type="file" id="srcFile" hidden accept=".json"></div>
+<textarea spellcheck="false" aria-label="Оригинал" id="src"></textarea></section>
+<section class="panel"><div class="row"><h2>Перевод <input id="locale" aria-label="Код языка перевода" list="languages" value="ky" maxlength="40"></h2>
+<datalist id="languages"><option value="ky"><option value="ru"><option value="en"><option value="kk"><option value="uz"><option value="de"><option value="ar"></datalist>
+<button class="upload" id="openDst">Открыть файл</button><input type="file" id="dstFile" hidden accept=".json"></div>
+<textarea spellcheck="false" aria-label="Перевод" id="dst"></textarea></section>
+</div>
+<div class="row options"><label><input type="checkbox" id="plural" checked>Формы множественного числа i18next</label><span id="forms"></span></div>
+<section class="panel">
+<div class="row"><h2>Результаты проверки</h2><div class="actions">
+<select id="filter" aria-label="Фильтр"><option value="">Все замечания</option><option value="error">Ошибки</option><option value="warning">Предупреждения</option></select>
+<button id="download">Скачать перевод ↓</button></div></div>
+<div id="issues"></div></section>
+<footer>Котормо Check · 0.1.0 &nbsp; / &nbsp; Файлы остаются в браузере. Проверка структуры не оценивает качество перевода.</footer>
+</main>
+<script src="check.js"></script>
+<script src="app.js"></script>
+</html>
